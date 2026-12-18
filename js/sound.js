@@ -84,49 +84,43 @@ const NOTE = (n) => 440 * Math.pow(2, (n - 69) / 12); // MIDI -> Hz
 
 // ---------- named effects ----------
 const EFFECTS = {
-  whoosh(at) { noise(at, 0.45, { filter: 'bandpass', freq: 400, to: 3000, vol: 0.35, q: 2 }); },
-  ding(at) {
-    tone(NOTE(84), at, 0.5, { type: 'triangle', vol: 0.3 });
-    tone(NOTE(91), at + 0.12, 0.7, { type: 'triangle', vol: 0.3 });
+  // fast high-to-low swish
+  slash(at) {
+    noise(at, 0.22, { filter: 'bandpass', freq: 6000, to: 700, vol: 0.45, q: 1.4 });
+    noise(at, 0.08, { filter: 'highpass', freq: 4000, vol: 0.2 });
   },
-  cheer(at) {
-    [72, 76, 79, 84].forEach((n, i) => tone(NOTE(n), at + i * 0.09, 0.35, { type: 'square', vol: 0.12 }));
-    noise(at + 0.3, 1.0, { filter: 'bandpass', freq: 1800, vol: 0.12, q: 0.6 });
+  // punchy low impact
+  hit(at) {
+    tone(150, at, 0.35, { type: 'sine', vol: 0.9, to: 42 });
+    noise(at, 0.12, { freq: 1800, to: 200, vol: 0.5 });
+    tone(NOTE(48), at, 0.18, { type: 'square', vol: 0.08 });
   },
-  stamp(at) {
-    noise(at, 0.15, { freq: 500, vol: 0.6 });
-    tone(110, at, 0.2, { type: 'sine', vol: 0.5, to: 50 });
+  // record-scratch style wobble
+  scratch(at) {
+    noise(at, 0.12, { filter: 'bandpass', freq: 900, to: 2600, vol: 0.45, q: 3 });
+    noise(at + 0.12, 0.16, { filter: 'bandpass', freq: 2600, to: 500, vol: 0.45, q: 3 });
   },
-  boing(at) { tone(180, at, 0.5, { type: 'sine', vol: 0.4, to: 520 }); tone(520, at + 0.25, 0.4, { vol: 0.2, to: 260 }); },
-  slide(at) { tone(300, at, 0.6, { type: 'sine', vol: 0.3, to: 1200 }); },
-  thud(at) { noise(at, 0.25, { freq: 300, vol: 0.7 }); tone(90, at, 0.3, { vol: 0.5, to: 40 }); },
-  coo(at) {
-    [0, 0.45].forEach((d) => {
-      tone(420, at + d, 0.18, { type: 'sine', vol: 0.25, to: 360 });
-      tone(380, at + d + 0.18, 0.25, { type: 'sine', vol: 0.2, to: 330 });
-    });
+  // stuttered digital blips
+  glitch(at) {
+    [0, 0.05, 0.09, 0.16, 0.2, 0.29].forEach((d, i) =>
+      tone(i % 2 ? 1400 : 220, at + d, 0.04, { type: 'square', vol: 0.14 }));
+    noise(at + 0.1, 0.2, { filter: 'highpass', freq: 2500, vol: 0.15 });
   },
-  step(at) { noise(at, 0.06, { freq: 2500, filter: 'highpass', vol: 0.15 }); },
-  creak(at) { tone(140, at, 0.5, { type: 'sawtooth', vol: 0.08, to: 260 }); },
-  buzzer(at) { tone(110, at, 0.6, { type: 'sawtooth', vol: 0.25 }); tone(116, at, 0.6, { type: 'square', vol: 0.12 }); },
-  sting(at) {
-    tone(NOTE(62), at, 0.5, { type: 'sawtooth', vol: 0.15 });
-    tone(NOTE(61), at + 0.15, 0.5, { type: 'sawtooth', vol: 0.15 });
-    tone(NOTE(55), at + 0.3, 0.9, { type: 'sawtooth', vol: 0.18 });
+  // glass breaking
+  shatter(at) {
+    for (let i = 0; i < 14; i++) {
+      noise(at + Math.random() * 0.25, 0.05 + Math.random() * 0.08, { filter: 'highpass', freq: 3500 + Math.random() * 4000, vol: 0.18 });
+    }
+    tone(2400, at, 0.5, { type: 'triangle', vol: 0.06, to: 700 });
   },
-  fuse(at) {
-    for (let i = 0; i < 26; i++) noise(at + i * 0.09 + Math.random() * 0.04, 0.05, { filter: 'highpass', freq: 3000, vol: 0.12 });
-    noise(at, 2.4, { filter: 'bandpass', freq: 5000, vol: 0.05 });
-  },
-  boom(at) {
-    noise(at, 2.0, { freq: 900, to: 60, vol: 0.9 });
-    tone(120, at, 1.2, { type: 'sine', vol: 0.8, to: 28 });
-  },
-  hat(at) { tone(NOTE(79), at, 0.15, { type: 'square', vol: 0.12 }); noise(at, 0.08, { freq: 800, vol: 0.2 }); },
-  fanfare(at) {
-    const seq = [[67, 0, 0.15], [67, 0.16, 0.15], [67, 0.32, 0.15], [72, 0.5, 0.8], [76, 0.5, 0.8], [79, 0.5, 0.8], [84, 1.35, 1.0], [79, 1.35, 1.0]];
-    seq.forEach(([n, d, len]) => tone(NOTE(n), at + d, len, { type: 'sawtooth', vol: 0.09, attack: 0.03 }));
-    noise(at + 1.3, 1.4, { filter: 'bandpass', freq: 2000, vol: 0.1, q: 0.5 });
+  tick(at) { noise(at, 0.03, { filter: 'highpass', freq: 3000, vol: 0.35 }); tone(1800, at, 0.03, { type: 'square', vol: 0.05 }); },
+  // fuse hiss under the ticks
+  fuse(at) { noise(at, 1.4, { filter: 'bandpass', freq: 5000, vol: 0.06 }); },
+  // short punchy chord for the win
+  stinger(at) {
+    [[60, 0], [67, 0], [72, 0], [76, 0.02]].forEach(([n, d]) =>
+      tone(NOTE(n), at + d, 0.9, { type: 'sawtooth', vol: 0.08, attack: 0.01 }));
+    tone(NOTE(36), at, 0.6, { type: 'sine', vol: 0.6 });
   },
 };
 
