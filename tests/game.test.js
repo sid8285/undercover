@@ -68,7 +68,7 @@ test('newState starts with starting team, 9/8 remaining, no winner', () => {
   assert.equal(s.remaining[g.startingTeam], 9);
   assert.equal(s.remaining[other(g.startingTeam)], 8);
   assert.equal(s.winner, null);
-  assert.equal(s.streak, 0);
+  assert.equal('streak' in s, false);
   assert.ok(s.cards.every((c) => c.revealed === false));
 });
 
@@ -82,15 +82,15 @@ test('correct reveal keeps turn and decrements remaining', () => {
   assert.equal(s.remaining[s.turn], 9, 'original state not mutated');
 });
 
-test('third correct in a row is hattrick', () => {
+test('consecutive correct reveals stay correct', () => {
   let s = newState(generateGame('AAAAAA'));
   const events = [];
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 4; i++) {
     const r = revealCard(s, indexOf(s, s.turn));
     s = r.state;
     events.push(r.outcome.event);
   }
-  assert.deepEqual(events, ['correct', 'correct', 'hattrick']);
+  assert.deepEqual(events, ['correct', 'correct', 'correct', 'correct']);
 });
 
 test('bystander ends turn', () => {
@@ -99,7 +99,6 @@ test('bystander ends turn', () => {
   assert.equal(outcome.event, 'bystander');
   assert.equal(outcome.endsTurn, true);
   assert.equal(state.turn, other(s.turn));
-  assert.equal(state.streak, 0);
 });
 
 test('opponent card ends turn and decrements opponent', () => {
@@ -164,12 +163,11 @@ test('ignores revealed and post-game taps', () => {
   assert.equal(revealCard(s, 99).outcome, null);
 });
 
-test('endTurn switches team and resets streak', () => {
+test('endTurn switches team', () => {
   const s = newState(generateGame('AAAAAA'));
   const mid = revealCard(s, indexOf(s, s.turn)).state;
   const e = endTurn(mid);
   assert.equal(e.turn, other(s.turn));
-  assert.equal(e.streak, 0);
   const over = revealCard(s, indexOf(s, 'assassin')).state;
   assert.deepEqual(endTurn(over), over);
 });
@@ -214,4 +212,8 @@ test('updateRecent keeps the newest codes first and reports the ones to drop', (
   assert.deepEqual(r3, { recent: ['B', 'A', 'C'], removed: [] });
   const r4 = updateRecent('garbage', 'A', 3);
   assert.deepEqual(r4, { recent: ['A'], removed: [] });
+});
+
+test('isValidState accepts an old save with streak', () => {
+  assert.equal(isValidState({ ...newState(generateGame('AAAAAA')), streak: 2 }), true);
 });

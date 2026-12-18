@@ -80,7 +80,6 @@ export function newState(game) {
     cards: game.cards.map((c) => ({ ...c, revealed: false })),
     turn: game.startingTeam,
     remaining: { teal: count('teal'), amber: count('amber') },
-    streak: 0,
     winner: null,
   };
 }
@@ -100,12 +99,11 @@ export function revealCard(state, index) {
 
   if (card.type === team) {
     s.remaining[team]--;
-    s.streak = state.streak + 1;
     if (s.remaining[team] === 0) {
       outcome.event = 'victory';
       outcome.winner = team;
     } else {
-      outcome.event = s.streak === 3 ? 'hattrick' : 'correct';
+      outcome.event = 'correct';
     }
   } else if (card.type === 'assassin') {
     outcome.event = 'assassin';
@@ -119,7 +117,6 @@ export function revealCard(state, index) {
       outcome.event = card.type === opp ? 'opponent' : 'bystander';
       outcome.endsTurn = true;
       s.turn = opp;
-      s.streak = 0;
     }
   }
 
@@ -129,7 +126,7 @@ export function revealCard(state, index) {
 
 export function endTurn(state) {
   if (state.winner) return state;
-  return { ...state, turn: otherTeam(state.turn), streak: 0 };
+  return { ...state, turn: otherTeam(state.turn) };
 }
 
 const CARD_TYPES = ['teal', 'amber', 'bystander', 'assassin'];
@@ -141,7 +138,6 @@ export function isValidState(s) {
   if (!TEAMS.includes(s.turn) || !TEAMS.includes(s.startingTeam)) return false;
   if (s.winner !== null && !TEAMS.includes(s.winner)) return false;
   if (!s.remaining || !Number.isInteger(s.remaining.teal) || !Number.isInteger(s.remaining.amber)) return false;
-  if (!Number.isInteger(s.streak)) return false;
   if (!Array.isArray(s.cards) || s.cards.length !== 25) return false;
   return s.cards.every((c) => c && typeof c.word === 'string'
     && CARD_TYPES.includes(c.type) && typeof c.revealed === 'boolean');
