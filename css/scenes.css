@@ -13,7 +13,10 @@
 }
 
 /* ---------- shared pieces ---------- */
-.x-scene { --heavy: Impact, "Haettenschweiler", "Arial Narrow Bold", "Franklin Gothic Heavy", "Arial Black", sans-serif; }
+.x-scene {
+  --heavy: Impact, "Haettenschweiler", "Avenir Next Condensed", "DIN Condensed", "Roboto Condensed", "Arial Narrow", "Franklin Gothic Heavy", "Arial Black", sans-serif;
+  font-synthesis: none;
+}
 
 .x-slab {
   position: absolute; left: 50%; top: var(--y); z-index: 10;
@@ -26,7 +29,7 @@
 }
 .x-slab span {
   display: block;
-  font: 400 min(calc(var(--size) * 1vw), calc(var(--size) * 1.7vh))/1 var(--heavy);
+  font: 900 min(calc(var(--size) * 1vw), calc(var(--size) * 1.7vh))/1 var(--heavy);
   letter-spacing: .03em; text-transform: uppercase;
 }
 @keyframes x-slab-in {
@@ -38,7 +41,7 @@
 .x-tag {
   position: absolute; left: 50%; top: var(--y); z-index: 10;
   background: #fff; color: #000; padding: .8vmin 2vmin;
-  font: 700 min(2.6vw, 4vh) var(--heavy); letter-spacing: .4em; text-indent: .4em;
+  font: 900 min(2.6vw, 4vh) var(--heavy); letter-spacing: .4em; text-indent: .4em;
   transform: translateX(-50%) rotate(-4deg);
   animation: x-tag-in .14s steps(2) var(--t) both;
 }
@@ -123,13 +126,12 @@
   background:
     linear-gradient(90deg, transparent 0 20%, #fff 20% 21%, transparent 21% 60%, #000 60% 64%, transparent 64%),
     var(--team);
-  mix-blend-mode: normal;
   animation: x-tear .4s steps(5) calc(var(--k) * .02s) both;
 }
 @keyframes x-tear {
-  0% { transform: translateX(calc(var(--s) * 40vw)); opacity: 1; filter: hue-rotate(0deg); }
+  0% { transform: translateX(calc(var(--s) * 40vw)); opacity: 1; }
   25% { transform: translateX(calc(var(--s) * -12vw)); }
-  50% { transform: translateX(calc(var(--s) * 18vw)); filter: invert(1); }
+  50% { transform: translateX(calc(var(--s) * 18vw)); filter: brightness(2.2) saturate(.4); }
   75% { transform: translateX(calc(var(--s) * -4vw)); filter: none; }
   100% { transform: none; opacity: 0; }
 }
@@ -163,7 +165,7 @@
 .x-panel.p2 { left: 54%; top: 0; width: 46%; height: 46%; background: #000; clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%); }
 .x-panel.p3 { left: 0; top: 58%; width: 42%; height: 42%; background: #000; clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%); }
 .x-panel.p3 .x-halftone { opacity: .55; }
-.x-panel.p4 { left: 41%; top: 48%; width: 59%; height: 52%; background: color-mix(in srgb, var(--team) 80%, #000); clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%); }
+.x-panel.p4 { left: 41%; top: 48%; width: 59%; height: 52%; background: var(--team); background: color-mix(in srgb, var(--team) 80%, #000); clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%); }
 .x-panel-sil { position: absolute; right: 8%; bottom: -4%; height: 92%; width: auto; }
 .x-panel.p4 .x-panel-sil { right: auto; left: 18%; color: #000; }
 

@@ -28,3 +28,12 @@ Final: Ruling: guessers could open the key from the code in the footer / QR show
 - start.sh: uses the default-route interface for the address, picks the first free port from 8000, opens the browser only once the server answers (tested with a busy port).
 - Screen readers: outcomes announced through a live region; revealed cards marked aria-disabled.
 Suite: 22/22.
+
+## Scene restyle review (branch scene-restyle)
+Fresh reviewer: no Critical. 23/23 tests.
+- Fixed: opponent glitch inverted teal to red-pink (red must be assassin-only); now brightens instead. Verified computed filter and screenshot.
+- Fixed (raised from minor, since a TV can be the shared screen): slab font fell back to thin sans-serif where Impact is missing; added condensed fallbacks, weight 900, no faux bold.
+- Fixed (raised from minor, same reason): victory panel had no colour without color-mix support; added plain team-colour fallback.
+- Deferred minor: the white flash before the shards is hidden under them (cosmetic, shards are near-white).
+- Deferred minor: leftover no-op CSS.
+- Not verified: Safari handling of pathLength on the crack/fuse, and real-device look, timing and sound.
