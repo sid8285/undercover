@@ -1,0 +1,8 @@
+# Only the game itself goes to Vercel: index.html, key.html, css/, js/
+docs/
+tests/
+.claude/
+README.md
+start.sh
+package.json
+.gitignore

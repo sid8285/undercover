@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Undercover · Spymaster key</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/key.css">
+  <script type="module" src="js/key.js"></script>
+</head>
+<body class="keypage">
+  <main class="key-wrap">
+    <header class="key-head">
+      <div class="key-title">🕵️ SPYMASTER KEY</div>
+      <div class="key-code">Game <b id="k-code">——————</b></div>
+    </header>
+
+    <div id="k-starts" class="k-starts" hidden></div>
+    <div id="k-grid" class="k-grid" aria-label="Secret key" hidden></div>
+
+    <ul class="k-legend" hidden>
+      <li><span class="sw teal">◆</span> Teal agent</li>
+      <li><span class="sw amber">●</span> Amber agent</li>
+      <li><span class="sw bystander">☺</span> Bystander</li>
+      <li><span class="sw assassin">☠</span> Assassin</li>
+    </ul>
+    <p class="fine k-fine" hidden>Keep this screen to yourself. Make sure the game code matches the one on the shared screen.</p>
+
+    <form id="k-form" class="k-form" hidden>
+      <h1>Enter the game code</h1>
+      <p>It's shown at the bottom of the shared screen.</p>
+      <input id="k-input" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="K7QX2M">
+      <button class="btn btn-primary">Show key</button>
+      <p id="k-error" class="k-error" hidden>That code doesn't look right. It's 6 letters and numbers.</p>
+    </form>
+  </main>
+</body>
+</html>
